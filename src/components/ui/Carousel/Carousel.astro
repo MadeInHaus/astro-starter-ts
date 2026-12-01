@@ -54,13 +54,11 @@ const renderedItems: string[] = Astro.slots.has('default')
     {...rest}
 >
     <Container class={cx(styles.root, className)}>
-        {
-            renderedItems.map(renderedItem => (
-                <Item className={cx(styles.item, itemClassName)}>
-                    <Fragment set:html={renderedItem} />
-                </Item>
-            ))
-        }
+        {renderedItems.map(renderedItem => (
+            <Item class={cx(styles.item, itemClassName)}>
+                <Fragment set:html={renderedItem} />
+            </Item>
+        ))}
     </Container>
 </haus-carousel>
 

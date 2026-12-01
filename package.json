@@ -29,41 +29,40 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@astrojs/sitemap": "^3.7.3",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.6",
     "@madeinhaus/utils": "^2.2.0",
-    "astro": "^7.1.6",
-    "astro-vtbot": "^3.0.1",
-    "nanostores": "^1.4.2",
+    "astro": "^7.4.13",
+    "astro-vtbot": "^3.1.0",
+    "nanostores": "^1.5.5",
     "typescript": "^6.0.3"
   },
   "devDependencies": {
     "@csstools/postcss-global-data": "^4.0.0",
-    "@graphql-codegen/cli": "^7.2.0",
-    "@graphql-codegen/typed-document-node": "^7.1.0",
-    "@graphql-codegen/typescript": "^6.1.0",
-    "@graphql-codegen/typescript-operations": "^6.1.2",
+    "@graphql-codegen/cli": "^8.0.0",
+    "@graphql-codegen/typed-document-node": "^8.0.0",
+    "@graphql-codegen/typescript": "^7.0.1",
+    "@graphql-codegen/typescript-operations": "^7.0.3",
     "@graphql-typed-document-node/core": "^3.2.0",
-    "@madeinhaus/prettier-config": "^1.2.1",
-    "@testing-library/dom": "^10.4.1",
-    "@typescript-eslint/eslint-plugin": "^8.65.0",
-    "@typescript-eslint/parser": "^8.65.0",
-    "chalk": "^6.0.0",
-    "dotenv": "^17.4.2",
-    "eslint": "^10.8.0",
-    "eslint-plugin-astro": "^3.0.1",
+    "@madeinhaus/prettier-config": "^2.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "chalk": "^6.0.1",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-jsx-a11y": "^6.10.2",
-    "figlet": "^1.11.4",
+    "figlet": "^1.13.0",
     "graphql": "^17.1.0",
-    "inquirer": "^14.0.2",
-    "postcss-preset-env": "^11.3.2",
-    "prettier": "^3.9.6",
-    "prettier-plugin-astro": "^0.14.1",
+    "inquirer": "^14.3.1",
+    "postcss-preset-env": "^11.6.3",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2",
     "shelljs": "^0.10.0",
-    "stylelint": "^17.14.1",
-    "stylelint-config-standard": "^40.0.0",
+    "stylelint": "^18.1.0",
+    "stylelint-config-standard": "^41.1.0",
     "stylelint-css-modules": "^1.2.2",
-    "vitest": "^4.1.10"
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "eslint-plugin-jsx-a11y": {
@@ -71,10 +70,6 @@
     }
   },
   "allowScripts": {
-    "esbuild@0.28.1": true,
-    "@parcel/watcher@2.6.0": true,
-    "fsevents@2.3.3": true,
-    "msgpackr-extract@3.0.4": true,
-    "sharp@0.34.5": true
+    "fsevents@2.3.3": true
   }
 }
