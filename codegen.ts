@@ -3,25 +3,23 @@ import dotenv from 'dotenv';
 
 dotenv.config({ quiet: true });
 
-const CONTENTFUL_SPACE_ID = process.env.CONTENTFUL_SPACE_ID;
-const CONTENTFUL_ENV = process.env.CONTENTFUL_ENV;
-const CONTENTFUL_TOKEN = process.env.CONTENTFUL_TOKEN;
+const { GRAPHQL_API_URL, GRAPHQL_API_TOKEN } = process.env;
 
-const CONTENTFUL_URL = `https://graphql.contentful.com/content/v1/spaces/${CONTENTFUL_SPACE_ID}/environments/${CONTENTFUL_ENV}`;
-const CONTENTFUL_AUTH = `Bearer ${CONTENTFUL_TOKEN}`;
+if (!GRAPHQL_API_URL) {
+    throw new Error('GRAPHQL_API_URL is not set (see .env.example and docs/graphql.md)');
+}
 
 const config: CodegenConfig = {
     schema: [
         {
-            [CONTENTFUL_URL]: {
-                headers: {
-                    Authorization: CONTENTFUL_AUTH,
-                },
+            [GRAPHQL_API_URL]: {
+                headers: GRAPHQL_API_TOKEN ? { Authorization: `Bearer ${GRAPHQL_API_TOKEN}` } : {},
             },
         },
     ],
     overwrite: true,
     documents: 'src/**/*.{graphql,gql}',
+    ignoreNoDocuments: true,
     generates: {
         'src/services/graphql/types.ts': {
             config: {

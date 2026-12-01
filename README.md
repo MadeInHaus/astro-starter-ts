@@ -48,6 +48,12 @@ All commands are run from the root of the project, from a terminal:
 | `npm run preview`         | Preview your build locally, before deploying     |
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
+| `npm run generate-types`  | Generate GraphQL types, see `docs/graphql.md`    |
+
+## GraphQL
+
+A typed GraphQL client for Contentful, WPGraphQL or any other GraphQL backend lives in
+`src/services/graphql/`. See [docs/graphql.md](docs/graphql.md) for setup.
 
 ## 👀 Want to learn more?
 
