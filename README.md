@@ -1,60 +1,62 @@
-# Astro Starter Kit: Basics
+# Astro Starter (TypeScript)
+
+A skeleton Astro app to quickly get started: TypeScript, CSS Modules, a typed GraphQL client,
+linting, tests and a component scaffolder.
+
+## Getting started
+
+Requires Node 24 (see `.nvmrc`).
 
 ```sh
-npm create astro@latest -- --template basics
+nvm use
+npm install
+cp .env.example .env
+npm run dev
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+The dev server runs at `localhost:4321`.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Project structure
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   └── Card.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+docs/                  # Guides, e.g. graphql.md
+scripts/               # clean, scaffold, check-node-version
+src/
+├── components/
+│   ├── pages/         # Page components, one per route
+│   └── ui/            # Reusable UI components (Carousel, Header, Theme, ...)
+├── layouts/           # Page layouts
+├── pages/             # Routes
+├── services/          # Data and API services (graphql/, store/)
+├── styles/            # Global styles and breakpoints
+└── utils/             # Decorators, text splitter, helpers
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Commands
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+| Command                  | Action                                                    |
+| :----------------------- | :-------------------------------------------------------- |
+| `npm run dev`            | Start the dev server                                      |
+| `npm run build`          | Type-check (`astro check`) and build to `./dist/`         |
+| `npm run preview`        | Preview the build locally                                 |
+| `npm run lint`           | ESLint, Stylelint and Prettier checks                     |
+| `npm run prettier-fix`   | Format all files                                          |
+| `npm run stylelint-fix`  | Fix CSS lint issues                                       |
+| `npm test`               | Run tests with Vitest (`test:watch`, `test:coverage`)     |
+| `npm run scaffold`       | Create a UI, block or page component from a template      |
+| `npm run generate-types` | Generate GraphQL types, see [GraphQL](#graphql)           |
+| `npm run clean`          | Remove `.astro`, `dist`, `node_modules` and the lockfile  |
 
-Any static assets, like images, can be placed in the `public/` directory.
+Use `npm run clean -- -y && npm i` for a fresh install without prompts.
 
-## 🧞 Commands
+## Environment
 
-All commands are run from the root of the project, from a terminal:
+See `.env.example`:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-| `npm run generate-types`  | Generate GraphQL types, see `docs/graphql.md`    |
+- `SITE_DOMAIN`: used for `site` in `astro.config.mjs` (canonical URLs, sitemap, robots.txt)
+- `GRAPHQL_API_URL`, `GRAPHQL_API_TOKEN`: GraphQL endpoint and Bearer token (required for Contentful)
 
 ## GraphQL
 
 A typed GraphQL client for Contentful, WPGraphQL or any other GraphQL backend lives in
 `src/services/graphql/`. See [docs/graphql.md](docs/graphql.md) for setup.
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

@@ -16,7 +16,7 @@ src/services/graphql/
 
 ## Setup
 
-1. Set the endpoint (and token, if needed) in `.env`, see [Contentful](#contentful) and
+1. Set the endpoint and token (required for Contentful) in `.env`, see [Contentful](#contentful) and
    [WPGraphQL](#wpgraphql) below:
 
     ```sh
