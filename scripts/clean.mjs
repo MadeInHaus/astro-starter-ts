@@ -1,6 +1,13 @@
 import { confirm } from '@inquirer/prompts';
 import sh from 'shelljs';
 import path from 'path';
+import { parseArgs } from 'util';
+
+const {
+    values: { yes },
+} = parseArgs({
+    options: { yes: { type: 'boolean', short: 'y', default: false } },
+});
 
 const run = async () => {
     const items = [
@@ -37,10 +44,12 @@ const run = async () => {
         const exists = sh.test(item.test, item.path);
         if (!exists) continue;
 
-        const remove = await confirm({
-            message: `Remove ${item.label}?`,
-            default: true,
-        });
+        const remove =
+            yes ||
+            (await confirm({
+                message: `Remove ${item.label}?`,
+                default: true,
+            }));
 
         if (remove) {
             toRemove.push(item);
